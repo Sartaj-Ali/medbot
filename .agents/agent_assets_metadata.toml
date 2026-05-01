@@ -1,0 +1,26 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "gaXRBbIbZQRszWcYKb0JD"
+uri = "file://artifacts/portfolio/public/hero.jpg"
+type = "image"
+title = "abstract dark neural network data visualization"
+
+[[outputs]]
+id = "Tn2oSkpcsLgqfDsrXcR23"
+uri = "file://artifacts/portfolio/public/project1.jpg"
+type = "image"
+title = "abstract computer vision lines and nodes"
+
+[[outputs]]
+id = "2Nijcy6Mi6j5Uh9nb_CX_"
+uri = "file://artifacts/portfolio/public/project2.jpg"
+type = "image"
+title = "glowing blue and purple data visualization network 3d"
+
+[[outputs]]
+id = "xOgCUDDFrqU9ROJUOq9IG"
+uri = "file://artifacts/portfolio/public/project3.jpg"
+type = "image"
+title = "financial time series futuristic chart dark background"
