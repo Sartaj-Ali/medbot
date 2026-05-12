@@ -1,18 +1,25 @@
 import OpenAI from "openai";
 
-if (!process.env.AI_INTEGRATIONS_OPENAI_BASE_URL) {
+const groqApiKey = process.env.GROQ_API_KEY;
+
+const baseURL = groqApiKey
+  ? "https://api.groq.com/openai/v1"
+  : process.env.AI_INTEGRATIONS_OPENAI_BASE_URL;
+
+const apiKey = groqApiKey ?? process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
+
+if (!baseURL) {
   throw new Error(
-    "AI_INTEGRATIONS_OPENAI_BASE_URL must be set. Did you forget to provision the OpenAI AI integration?",
+    "No AI provider configured. Set GROQ_API_KEY for Groq (free) or provision the OpenAI AI integration.",
   );
 }
 
-if (!process.env.AI_INTEGRATIONS_OPENAI_API_KEY) {
+if (!apiKey) {
   throw new Error(
-    "AI_INTEGRATIONS_OPENAI_API_KEY must be set. Did you forget to provision the OpenAI AI integration?",
+    "No AI API key configured. Set GROQ_API_KEY for Groq (free) or provision the OpenAI AI integration.",
   );
 }
 
-export const openai = new OpenAI({
-  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-});
+export const openai = new OpenAI({ apiKey, baseURL });
+
+export const isGroq = !!groqApiKey;

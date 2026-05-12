@@ -1,7 +1,7 @@
 import { Router, type IRouter } from "express";
 import { eq } from "drizzle-orm";
 import { db, conversations, messages } from "@workspace/db";
-import { openai } from "@workspace/integrations-openai-ai-server";
+import { openai, isGroq } from "@workspace/integrations-openai-ai-server";
 import {
   CreateOpenaiConversationBody,
   GetOpenaiConversationParams,
@@ -193,7 +193,7 @@ router.post("/openai/conversations/:id/messages", async (req, res): Promise<void
   let fullResponse = "";
 
   const stream = await openai.chat.completions.create({
-    model: "gpt-5.4",
+    model: isGroq ? "llama-3.3-70b-versatile" : "gpt-4o",
     max_completion_tokens: 8192,
     messages: chatMessages,
     stream: true,
